@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   SME Pilot AI — متغيّرات التصميم
+   ربط لوحة الألوان المحدّدة برموز shadcn (بصيغة HSL)
+   ============================================================ */
+@layer base {
+  :root {
+    /* الخلفية الفاتحة العامة للتطبيق = #F8FAFC */
+    --background: 210 40% 98%;
+    /* النص الداكن = #1E293B */
+    --foreground: 217 33% 17%;
+
+    /* البطاقات بيضاء لإبراز المحتوى فوق الخلفية الرمادية */
+    --card: 0 0% 100%;
+    --card-foreground: 217 33% 17%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 217 33% 17%;
+
+    /* الأزرق الأساسي = #2563EB */
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+
+    /* رمادي فاتح للعناصر الثانوية */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 217 33% 17%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* السماوي المساعد = #06B6D4 */
+    --accent: 189 94% 43%;
+    --accent-foreground: 222 47% 11%;
+
+    /* الأحمر للحذف/التحذير */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+
+    --radius: 0.85rem;
+  }
+}
+
+/* ============================================================
+   أساسيات عامة + دعم RTL
+   ============================================================ */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    @apply tracking-tight;
+  }
+
+  /* أرقام لاتينية متناسقة داخل النصوص العربية للمؤشّرات المالية */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* شريط تمرير أنيق */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(214 28% 84%);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(215 20% 72%);
+    background-clip: content-box;
+  }
+}
+
+/* ============================================================
+   أدوات مساعدة (Utilities)
+   ============================================================ */
+@layer utilities {
+  /* خلفية متدرّجة داكنة لقسم الهيرو والشاشات الداكنة */
+  .bg-ink-gradient {
+    background-image:
+      radial-gradient(60% 120% at 15% 10%, rgba(37, 99, 235, 0.18) 0%, transparent 55%),
+      radial-gradient(50% 100% at 90% 0%, rgba(6, 182, 212, 0.16) 0%, transparent 50%),
+      linear-gradient(180deg, #0b1222 0%, #0f172a 60%, #0b1120 100%);
+  }
+
+  /* تدرّج العلامة للأزرار والشارات المميزة */
+  .bg-brand-gradient {
+    background-image: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+  }
+
+  .text-brand-gradient {
+    background-image: linear-gradient(120deg, #2563eb 0%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* شبكة نقطية خفيفة للخلفيات الداكنة */
+  .bg-grid-faint {
+    background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.12), 0 18px 40px -16px rgba(37, 99, 235, 0.45);
+  }
+}
+
+/* ============================================================
+   تقليل الحركة لمن يفضّل ذلك
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   أنماط الطباعة — لتصدير التقرير كـ PDF عبر window.print()
+   ============================================================ */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  /* إخفاء عناصر التنقّل والأزرار غير الضرورية في الطباعة */
+  .no-print,
+  header[data-app-header],
+  aside[data-app-sidebar] {
+    display: none !important;
+  }
+
+  /* توسيع منطقة المحتوى الرئيسية عند الطباعة */
+  main[data-app-main] {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* تفادي قطع البطاقات والأقسام بين الصفحات */
+  .print-block,
+  .report-section,
+  .report-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* ألوان دقيقة عند الطباعة */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "sme-pilot-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SME Pilot AI — منصة ذكية لتقييم المشاريع الصغيرة والمتوسطة وإنشاء دراسات الجدوى",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "14.2.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^4.5.4",
+    "lucide-react": "^0.408.0",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.4.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.3",
+    "@types/node": "^20.14.10",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "tailwindcss": "^3.4.6",
+    "postcss": "^8.4.39",
+    "autoprefixer": "^10.4.19",
+    "tailwindcss-animate": "^1.0.7"
+  }
+}
